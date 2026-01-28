@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Neha ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .page {
+    display: none;
+    background: white;
+    width: 90%;
+    max-width: 420px;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    animation: fadeIn 0.8s ease;
+    position: relative;
+  }
+
+  .page.active {
+    display: block;
+  }
+
+  h1 {
+    font-family: 'Pacifico', cursive;
+    color: #ff4d6d;
+  }
+
+  p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 10px 0;
+  }
+
+  img {
+    width: 180px;
+    margin: 15px 0;
+  }
+
+  .buttons, .gifts {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+  }
+
+  button {
+    border: none;
+    padding: 10px 20px;
+    font-size: 0.95rem;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .yes {
+    background: #ff4d6d;
+    color: white;
+  }
+
+  .no {
+    background: #ddd;
+    position: relative;
+  }
+
+  .gift {
+    background: #ffe3ea;
+    padding: 12px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #ff4d6d;
+  }
+
+  .back {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #f2f2f2;
+    color: #333;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+  }
+
+  .footer {
+    margin-top: 20px;
+    font-size: 0.85rem;
+    color: #666;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <h1>Hey Neha ❤️</h1>
+  <img src="https://i.pinimg.com/originals/2e/80/3d/2e803df190f9add889d6410d5b53374c.gif">
+   <p>
+    I was wondering… 🤭<br>
+    Will you be my Valentine? 💌
+  </p>
+
+  <div class="buttons">
+    <button class="yes" onclick="goPage(2)">Yes 😍</button>
+    <button class="no" id="noBtn">No 🙃</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <button class="back" onclick="goPage(1)">⬅ Back</button>
+
+  <h1>You said YES 🥹❤️</h1>
+  <img src="https://i.pinimg.com/originals/e1/6a/29/e16a29ead29fd8450134e200703eb74c.gif">
+
+  <<p>
+    I know you’re strict 😌  
+    but your heart is the softest place I know 💗
+  </p>
+
+  <p>
+    And no… it’s not about one thing.  
+    I love <b>every single thing</b> about you,   
+    even your scoldings 😅
+  </p>
+
+  <p>
+    Thank you for being you 🌸
+  </p>
+
+  <button class="yes" onclick="goPage(3)">Next 🎁</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <button class="back" onclick="goPage(2)">⬅ Back</button>
+
+  <h1>Choose Your Gift 🎁</h1>
+  <img src="https://i.pinimg.com/originals/38/9a/4c/389a4c42d2e794c2eb9f58786fb5e25a.gif">
+
+  <div class="gifts">
+    <div class="gift" onclick="showGift(1)">🎁 Gift 1</div>
+    <div class="gift" onclick="showGift(2)">🎁 Gift 2</div>
+    <div class="gift" onclick="showGift(3)">🎁 Gift 3</div>
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+  <button class="back" onclick="goPage(3)">⬅ Back</button>
+
+  <h1 id="giftTitle"></h1>
+  <img id="giftImg">
+  <p id="giftText"></p>
+
+  <div class="footer">
+    — Yours always,<br>
+    <b>Yash 💌</b>
+  </div>
+</div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+
+  noBtn.addEventListener("mouseover", () => {
+    noBtn.style.transform =
+      `translate(${Math.random()*120-60}px, ${Math.random()*120-60}px)`;
+  });
+
+  function goPage(num) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById("page" + num).classList.add("active");
+  }
+
+  function showGift(num) {
+    goPage(4);
+    const title = document.getElementById("giftTitle");
+    const img = document.getElementById("giftImg");
+    const text = document.getElementById("giftText");
+
+    if (num === 1) {
+      title.innerText = "A Warm Hug 🫂";
+      img.src = "https://i.pinimg.com/originals/f2/00/11/f20011f3d84348aa16b4c49879441a43.gif";
+      text.innerText = "Whenever you feel low, remember this hug is always waiting for you 🤍";
+    }
+
+    if (num === 2) {
+      title.innerText = "A Laugh 😂";
+      img.src = "https://i.pinimg.com/originals/b7/f0/60/b7f060ba9f913120f6f71b937a79a67f.gif";
+      text.innerText = "Because your smile is my favorite thing in the world 😌";
+    }
+
+    if (num === 3) {
+      title.innerText = "My Heart ❤️";
+      img.src = "https://i.pinimg.com/736x/9e/b1/95/9eb195ef9c6db6cba5f63c5acc7c0ea3.jpg";
+      text.innerText = "Not just today, but always in every version of me is yours 💖";
+    }
+  }
+</script>
+
+</body>
+</html>
